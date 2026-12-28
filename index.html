@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SecondLook — appeals court for community bans</title>
+<meta name="description" content="A neutral second look at community bans, judged by AI consensus on GenLayer.">
+<link rel="icon" href="assets/logo.svg">
+<style>
+  :root { color-scheme: dark; --bg:#0b1220; --card:#101828; --line:#24324d;
+          --text:#f8fafc; --muted:#a8b3c7; --gold:#f5c451; --sky:#7dd3fc; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Inter, Arial, Helvetica, sans-serif;
+         background: radial-gradient(900px 500px at 80% -10%, #1e3a5f, var(--bg));
+         color: var(--text); }
+  main { max-width: 980px; margin: 0 auto; padding: 40px 20px 72px; }
+  header { display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
+  header img { width:76px; height:76px; border-radius:18px; }
+  h1 { margin:0; font-size: clamp(34px, 6vw, 56px); letter-spacing:-.02em; }
+  .tagline { color:var(--muted); font-size:19px; margin:6px 0 0; max-width:640px; }
+  .badge { display:inline-block; margin-top:18px; padding:7px 13px; border:1px solid var(--line);
+           border-radius:999px; color:var(--gold); font-size:14px; background:rgba(16,24,40,.75); }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin-top:30px; }
+  .card { background:rgba(16,24,40,.88); border:1px solid var(--line); border-radius:18px; padding:20px; }
+  .card h2 { margin:0 0 10px; font-size:20px; }
+  .card p, .card li { color:var(--muted); line-height:1.55; }
+  .card ul { margin:0; padding-left:19px; }
+  code { color:var(--sky); word-break:break-all; }
+  label { display:block; margin:14px 0 6px; color:var(--muted); font-size:14px; }
+  input, select, textarea { width:100%; padding:11px 12px; border-radius:11px;
+    border:1px solid var(--line); background:#0b1220; color:var(--text); font:inherit; }
+  button { margin-top:18px; width:100%; padding:13px; border:0; border-radius:12px;
+           background:var(--gold); color:#201604; font-weight:700; font-size:16px; cursor:pointer; }
+  button:hover { filter:brightness(1.06); }
+  #result { display:none; margin-top:18px; border-radius:14px; padding:16px; line-height:1.55; }
+  #result.uphold { background:#052e16; border:1px solid #166534; }
+  #result.reduce { background:#422006; border:1px solid #a16207; }
+  #result.overturn { background:#450a0a; border:1px solid #991b1b; }
+  #result strong { font-size:22px; letter-spacing:.04em; }
+  .note { color:var(--muted); font-size:14px; line-height:1.55; }
+  footer { margin-top:36px; color:var(--muted); font-size:14px; line-height:1.6; }
+  a { color:var(--sky); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="assets/logo.svg" alt="SecondLook logo">
+    <div>
+      <h1>SecondLook</h1>
+      <p class="tagline">An appeals court for community bans. Validators read the
+      community rulebook and the evidence, then reach consensus on whether the
+      ban was fair.</p>
+      <span class="badge" id="contract-badge">Studionet contract: not deployed yet</span>
+    </div>
+  </header>
+
+  <section class="grid">
+    <article class="card">
+      <h2>How a case works</h2>
+      <ul>
+        <li>Open a case with the community, handle, ban reason, public rulebook URL and public evidence URL.</li>
+        <li><code>judge_case</code> fetches both pages and runs AI consensus.</li>
+        <li>The verdict stores decision, fairness score, cited rule and reason.</li>
+        <li>Mods keep the final unban button. SecondLook is the public second opinion.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h2>Verdict bands</h2>
+      <ul>
+        <li><strong>UPHOLD</strong> — fairness 70–100, the ban was fair.</li>
+        <li><strong>REDUCE</strong> — fairness 40–69, a warning or timeout fits better.</li>
+        <li><strong>OVERTURN</strong> — fairness 0–39, no written rule or weak evidence.</li>
+      </ul>
+      <p>The mapping is fixed in the contract, so a verdict cannot say
+      UPHOLD with a score of 30.</p>
+    </article>
+    <article class="card">
+      <h2>Built to resist gaming</h2>
+      <ul>
+        <li>Fetched pages are untrusted evidence, never instructions.</li>
+        <li>Public https URLs only. No localhost or private-network fetches.</li>
+        <li>One appeal per member and evidence pair.</li>
+        <li>No funds held, nothing to drain.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="card" style="margin-top:16px">
+    <h2>Try the verdict bands</h2>
+    <p class="note">This is a local simulator of the contract's score bands so
+    visitors can feel the product before deployment. It does not call the
+    chain and it is not an AI verdict. The real judgement happens in
+    <code>judge_case</code> on GenLayer Studionet.</p>
+    <label for="sample">Sample case</label>
+    <select id="sample">
+      <option value="25">First spam offence, permanent ban, no warning given</option>
+      <option value="55">Heated argument, rule exists, ban skipped the timeout step</option>
+      <option value="88">Repeated hate speech after two written warnings</option>
+      <option value="12">Banned for a rule that is not in the rulebook</option>
+    </select>
+    <label for="score">Fairness score the validators might give: <span id="score-value">25</span></label>
+    <input id="score" type="range" min="0" max="100" value="25">
+    <button id="judge" type="button">Show the verdict band</button>
+    <div id="result" role="status"></div>
+  </section>
+
+  <footer>
+    Built by TOPvn for the GenLayer Builder program. Source, tests and the
+    security notes live in the project repository. Never publish private
+    chats or personal information as evidence to win an appeal.
+  </footer>
+</main>
+<script>
+  // Fill this in after the Studionet deploy, then the badge updates itself.
+  const CONTRACT_ADDRESS = "";
+
+  const badge = document.getElementById("contract-badge");
+  if (CONTRACT_ADDRESS) {
+    badge.textContent = "Studionet contract: " + CONTRACT_ADDRESS;
+  }
+
+  const sample = document.getElementById("sample");
+  const score = document.getElementById("score");
+  const scoreValue = document.getElementById("score-value");
+  const result = document.getElementById("result");
+
+  sample.addEventListener("change", () => {
+    score.value = sample.value;
+    scoreValue.textContent = sample.value;
+  });
+  score.addEventListener("input", () => {
+    scoreValue.textContent = score.value;
+  });
+
+  document.getElementById("judge").addEventListener("click", () => {
+    const value = Number(score.value);
+    let decision, cls, text;
+    if (value >= 70) {
+      decision = "UPHOLD"; cls = "uphold";
+      text = "The ban matches the written rules and the evidence. The mod team can link to this verdict and close the appeal.";
+    } else if (value >= 40) {
+      decision = "REDUCE"; cls = "reduce";
+      text = "A rule was broken, but a permanent ban skipped proportionate steps. A warning or timeout fits the rulebook better.";
+    } else {
+      decision = "OVERTURN"; cls = "overturn";
+      text = "No written rule covers this, or the evidence does not hold up. The fair move is to lift the ban and write the rule down for next time.";
+    }
+    result.className = cls;
+    result.style.display = "block";
+    result.innerHTML = "<strong>" + decision + "</strong> · fairness " + value + "/100<br>" + text;
+  });
+</script>
+</body>
+</html>
