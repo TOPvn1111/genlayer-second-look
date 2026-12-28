@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="SecondLook logo">
+  <rect width="256" height="256" rx="56" fill="#101828"/>
+  <g fill="none" stroke="#f5c451" stroke-width="13" stroke-linecap="round">
+    <path d="M128 44v118"/>
+    <path d="M52 74h152"/>
+    <path d="M52 74l-26 52h52z" fill="#f5c451" stroke="none" opacity="0.92"/>
+    <path d="M204 74l-26 52h52z" fill="#7dd3fc" stroke="none" opacity="0.92"/>
+    <path d="M84 196h88"/>
+  </g>
+  <circle cx="128" cy="44" r="15" fill="#f8fafc"/>
+  <path d="M96 162c10 12 22 18 32 18s22-6 32-18" fill="none" stroke="#f8fafc" stroke-width="11" stroke-linecap="round"/>
+</svg>
