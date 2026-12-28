@@ -94,7 +94,7 @@ withdraw permissions and prompt-injection wording.
 4. Put the deployed address into `index.html` (`CONTRACT_ADDRESS`) and
    into the Builder submission.
 
-Contract address: _not deployed yet — added after the Studionet deploy._
+Contract address: `0x8d6b95e5cBf2A6650F68A6fc835868F3c922dCCc` (Studionet, case 1 judged OVERTURN, fairness 25).
 
 ## Built by
 
