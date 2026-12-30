@@ -100,3 +100,4 @@ Contract address: `0x8d6b95e5cBf2A6650F68A6fc835868F3c922dCCc` (Studionet, case 
 
 TOPvn (GitHub `TOPvn1111`), a Vietnamese community member and former small
 community moderator building on GenLayer.
+**Live demo:** https://topvn1111.github.io/genlayer-second-look/ | **Contract (Studionet):** https://explorer-studio.genlayer.com/address/0x8d6b95e5cBf2A6650F68A6fc835868F3c922dCCc | **Open in Studio:** https://studio.genlayer.com/?import-contract=0x8d6b95e5cBf2A6650F68A6fc835868F3c922dCCc
